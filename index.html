@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriConnect - Agriculture Marketplace</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f8f3;
+    color: #26352a;
+}
+
+header {
+    background: #145c32;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+}
+
+.hero {
+    min-height: 400px;
+    padding: 100px 8%;
+    color: white;
+    background: linear-gradient(90deg, #104b2bdc, #104b2b55),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400")
+    center/cover;
+}
+
+.hero h1 {
+    font-size: 48px;
+    max-width: 550px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #c8e86b;
+    color: #174a29;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #145c32;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.category span {
+    font-size: 35px;
+}
+
+.category h3 {
+    margin-top: 12px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 17px;
+}
+
+.product-info h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #145c32;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 11px;
+    background: #145c32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #0b4021;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+.about {
+    background: #e7f1e6;
+    text-align: center;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 18px auto;
+    line-height: 1.7;
+}
+
+.contact {
+    text-align: center;
+}
+
+footer {
+    background: #103d24;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.cart {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #145c32;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+}
+
+@media(max-width: 800px) {
+    .categories, .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+}
+
+@media(max-width: 480px) {
+    .categories, .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌱 AgriConnect</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Grow Better With AgriConnect</h1>
+    <p>Your trusted online agriculture marketplace.</p>
+    <a href="#products">
+        <button class="btn">Explore Products</button>
+    </a>
+</div>
+
+<section id="categories">
+    <div class="section-title">
+        <h2>Our Categories</h2>
+        <p>Everything your farm needs</p>
+    </div>
+
+    <div class="categories">
+        <div class="category" onclick="filterProducts('Seeds')">
+            <span>🌾</span>
+            <h3>Seeds</h3>
+        </div>
+
+        <div class="category" onclick="filterProducts('Fertilizers')">
+            <span>🧪</span>
+            <h3>Fertilizers</h3>
+        </div>
+
+        <div class="category" onclick="filterProducts('Tools')">
+            <span>🛠️</span>
+            <h3>Farm Tools</h3>
+        </div>
+
+        <div class="category" onclick="filterProducts('Equipment')">
+            <span>🚜</span>
+            <h3>Equipment</h3>
+        </div>
+    </div>
+</section>
+
+<section id="products">
+    <div class="section-title">
+        <h2>Our Products</h2>
+        <p>Quality products for farmers</p>
+    </div>
+
+    <input
+        class="search"
+        type="text"
+        id="search"
+        placeholder="Search agriculture products..."
+        oninput="searchProducts()"
+    >
+
+    <div class="products" id="productList">
+
+        <div class="product" data-category="Seeds">
+            <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=500" alt="Wheat seeds">
+            <div class="product-info">
+                <h3>Wheat Seeds</h3>
+                <p>Premium quality seeds</p>
+                <div class="price">₹650</div>
+                <button class="add-btn" onclick="addToCart('Wheat Seeds',650)">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product" data-category="Seeds">
+            <img src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=500" alt="Tomato seeds">
+            <div class="product-info">
+                <h3>Tomato Seeds</h3>
+                <p>Hybrid vegetable seeds</p>
+                <div class="price">₹420</div>
+                <button class="add-btn" onclick="addToCart('Tomato Seeds',420)">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product" data-category="Fertilizers">
+            <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?w=500" alt="Organic compost">
+            <div class="product-info">
+                <h3>Organic Fertilizer</h3>
+                <p>Organic soil nutrition</p>
+                <div class="price">₹350</div>
+                <button class="add-btn" onclick="addToCart('Organic Fertilizer',350)">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product" data-category="Fertilizers">
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=500" alt="Plant nutrition">
+            <div class="product-info">
+                <h3>NPK Fertilizer</h3>
+                <p>Plant nutrition</p>
+                <div class="price">₹890</div>
+                <button class="add-btn" onclick="addToCart('NPK Fertilizer',890)">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product" data-category="Tools">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500" alt="Garden tools">
+            <div class="product-info">
+                <h3>Garden Tool Set</h3>
+                <p>Useful farming tools</p>
+                <div class="price">₹1,150</div>
+                <button class="add-btn" onclick="addToCart('Garden Tool Set',1150)">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="product" data-category="Equipment">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500" alt="Farm irrigation">
+            <div class="product-info">
+                <h3>Drip Irrigation Kit</h3>
+                <p>Water management kit</p>
+                <div class="price">₹2,490</div>
+                <button class="add-btn" onclick="addToCart('Drip Irrigation Kit',2490)">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>About AgriConnect</h2>
+    </div>
+
+    <p>
+        AgriConnect is an agriculture marketplace created to help
+        farmers find quality seeds, fertilizers, farming tools and
+        equipment in one place. Our goal is to make agriculture
+        shopping simple and convenient.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Have questions? Get in touch with us.</p>
+        <br>
+        <p>Email: hello@agriconnect.example</p>
+        <p>Location: India</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 AgriConnect | Agriculture Marketplace</p>
+    <p>Growing Together 🌱</p>
+</footer>
+
+<button class="cart" onclick="showCart()">
+    🛒 Cart (<span id="cartCount">0</span>)
+</button>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    document.getElementById("cartCount").innerText = cart.length;
+    alert(name + " added to cart!");
+}
+
+function showCart() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let message = "YOUR CART\n\n";
+    let total = 0;
+
+    cart.forEach(item => {
+        message += item.name + " - ₹" + item.price + "\n";
+        total += item.price;
+    });
+
+    message += "\nTotal Amount: ₹" + total;
+    alert(message);
+}
+
+function filterProducts(category) {
+    const products = document.querySelectorAll(".product");
+
+    products.forEach(product => {
+        if (product.dataset.category === category) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    document.getElementById("search").value = "";
+    document.getElementById("products").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function searchProducts() {
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const products = document.querySelectorAll(".product");
+
+    products.forEach(product => {
+        const name = product.querySelector("h3")
+            .innerText.toLowerCase();
+
+        const category = product.dataset.category.toLowerCase();
+
+        product.style.display =
+            name.includes(search) || category.includes(search)
+            ? "block"
+            : "none";
+    });
+}
+</script>
+
+</body>
+</html>
+
